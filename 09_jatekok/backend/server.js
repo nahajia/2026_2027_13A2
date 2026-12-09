@@ -72,6 +72,60 @@ app.post('/jatekPlatform', async (req, res) => {
         });
     }
 });
+//keres ár
+app.post('/keresAr', async (req, res) => {
+    const {maxAr}=req.body
+    try {
+        const [result] = await pool.query(`
+            SELECT *
+                from jatek
+                inner join platform
+                on platform.platform_id=jatek.jatek_platform_id
+                where jatek.jatek_ar<=?;
+            `,[maxAr]);
+
+        if (result.length === 0) {
+            return res.status(400).json({
+                error: 'Nem található'
+            });
+        }
+
+        res.status(200).json(result);
+
+    } catch (err) {
+        res.status(500).json({
+            error: 'Adatbázis hiba',
+            err
+        });
+    }
+});
+//keres név leiras
+app.post('/keresSzo', async (req, res) => {
+    const {szo}=req.body
+    try {
+        const [result] = await pool.query(`
+            SELECT *
+                from jatek
+                inner join platform
+                on platform.platform_id=jatek.jatek_platform_id
+                where jatek.jatek_nev like ? or jatek.jatek_leiras like ?;
+            `,[`%${szo}%`,`%${szo}%`]);
+
+        if (result.length === 0) {
+            return res.status(400).json({
+                error: 'Nem található'
+            });
+        }
+
+        res.status(200).json(result);
+
+    } catch (err) {
+        res.status(500).json({
+            error: 'Adatbázis hiba',
+            err
+        });
+    }
+});
 
 
 

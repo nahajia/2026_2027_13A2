@@ -58,9 +58,13 @@ const JatekPlatform=({kivalasztott})=>{
         <div>
             <div>
                 {adatok.map((elem,index)=>(
-                    <div key={index} >     
+                    <div key={index} className="dobozka" >     
                         <p> {elem.jatek_nev} </p>
                         <p><img src={`${Cim}/kepek/${elem.jatek_kep}`} style={{width:100}}   alt="" /></p>
+                        <p> {elem.jatek_leiras} </p>
+                        <p>Játék értékelése:  {elem.jatek_ertekeles} </p>
+                        <p>Játék kiadási éve:  {elem.jatek_ev} </p>
+                        <p>Játék ára:  {elem.jatek_ar} Ft</p>
                     </div>
                 ))}
            </div>
