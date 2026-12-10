@@ -8,7 +8,7 @@ import "./App.css"
 import Navbar from './Navbar'
 import Jatekok from './Jatekok/Jatekok'
 import KeresAr from './Kereses/KeresAr'
-
+import KeresSzo from './Kereses/KeresSzo'
 
 function App() {
     return (
@@ -21,6 +21,7 @@ function App() {
                     <Route path="/jatekok" element={<Jatekok />} />
 
                     <Route path="/keresAr" element={<KeresAr />} />
+                    <Route path="/keresSzo" element={<KeresSzo />} />
                     
                 </Routes>
             </div>

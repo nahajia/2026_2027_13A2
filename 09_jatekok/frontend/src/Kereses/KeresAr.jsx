@@ -10,6 +10,7 @@ const KeresAr=({kivalasztott})=>{
     const [maxAr,setmaxAr]=useState(0)
 
     const kereses=async ()=>{
+        setHiba(false)
         try{
             let bemenet={
                 "maxAr":maxAr
@@ -46,16 +47,7 @@ const KeresAr=({kivalasztott})=>{
         
     },[])
 
-    if (tolt)
-        return (
-            <div style={{textAlign:"center"}}>Adatok betöltése folyamatban...</div>
-                )
-    else if (hiba)
-        return (
-            <div>Hiba</div>
-                )       
-    
-    else return (
+    return (
         <div>
             <input 
                 type="text" 
@@ -64,7 +56,11 @@ const KeresAr=({kivalasztott})=>{
             />
             <br />
             <button onClick={kereses} className="btn btn-primary">Keresés</button>
+            { hiba  ?
 
+                <div>Hiba</div>
+                
+                : 
             <ul style={{textAlign:"left"}}>
                 {adatok.map((elem,index)=>(
                     <li key={index} >     
@@ -72,6 +68,7 @@ const KeresAr=({kivalasztott})=>{
                     </li>
                 ))}
            </ul>
+            }
         </div>
     )
 }

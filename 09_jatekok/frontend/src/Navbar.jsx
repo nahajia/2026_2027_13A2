@@ -28,12 +28,37 @@ function Navbar() {
                             </Link>
                         </li>
 
-                         <li className="nav-item">
-                            <Link className="nav-link" to="/keresAr">
-                                Keresés ár 
-                            </Link>
-                        </li>
+                         
                         
+                      
+                        <li className="nav-item dropdown">
+                            <a
+                                className="nav-link dropdown-toggle"
+                                href="#"
+                                role="button"
+                                data-bs-toggle="dropdown"
+                                aria-expanded="false"
+                            >
+                                Keresés
+                            </a>
+
+                            <ul className="dropdown-menu">
+                                <li>
+                                    <Link className="dropdown-item" to="/keresAr">
+                                        Ár szerint
+                                    </Link>
+                                </li>
+                                <li>
+                                    <Link className="dropdown-item" to="/keresSzo">
+                                        Szó szerint
+                                    </Link>
+                                </li>
+
+                               
+
+                            </ul>
+                        </li>
+
 
                     </ul>
                 </div>
